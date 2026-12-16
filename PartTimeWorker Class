@@ -1,0 +1,42 @@
+public class PartTimeworker extends worker
+{
+    private int hourWork;
+    private double rate;
+
+    //NORMAL CONSTRUCTOR
+    public PartTimeworker(int i, String n, String d,int hw,double r)
+    {
+        super(i,n,d);
+        hourWork = hw;
+        rate = r;
+    }
+    
+    //GETTER METHOD
+    public int getHourWork()
+    {
+        return hourWork;
+    }
+    
+    public double getRate()
+    {
+        return rate;
+    }
+    
+    //SETTER METHOD
+    public void setPartTimeworker(int hw, double r)         
+    {
+      hourWork = hw;
+      rate = r;
+    }  
+    
+    public void calcSal()
+    {
+        salary = hourWork * rate;
+    }
+    
+    //PRINTER METHOD
+    public String toString()
+    {
+        return (super.toString()+"\nHour work : " +hourWork + "\nRate : " + rate);
+    }
+}
