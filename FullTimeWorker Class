@@ -1,0 +1,51 @@
+public class FullTimeworker extends worker
+{
+    private double basicSal;
+    private double allow;
+    private double ot;
+   
+    //NORMAL CONSTRUTOR
+    public FullTimeworker(int i, String n, String d,double bs, double a, double o)
+    {
+        super(i,n,d);
+        basicSal = bs;
+        allow = a;
+        ot = o;
+    }
+    
+    //GETTER METHOD
+    public double getBasicSal()
+    {
+        return basicSal;
+    }
+    
+    public double getAllow()
+    {
+        return allow;
+    }
+    
+    public double getOt()
+    {
+        return ot;
+    }
+    
+    //SETTER METHOD
+    public void setFullTimeworker(double bs, double a, double o)
+    {
+        basicSal = bs;
+        allow = a;
+        ot = o;
+    }
+    
+    //cara untuk guna PROTECTED ACCESS MODIFIER
+    public void calcSal()
+    {
+        salary = basicSal + allow + ot; 
+    }
+    
+    //PRINTER METHOD
+    public String toString ()
+    {
+        return (super.toString() + "\nBasic Salary : RM " + basicSal + "\nAllowance : RM " + allow + "\nOT : RM " +ot);
+    }
+}
