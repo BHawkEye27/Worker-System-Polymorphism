@@ -1,0 +1,86 @@
+import java.util.*;
+import java.util.Scanner;
+
+/*
+ abstract public class worker UTK PKAI ABSTRACT 
+ */
+public class workerApp
+{
+    public static void main(String[]args)
+    {
+        worker w[] = new worker[3]; // DECLARE SUPER CLASS UTK POLY DYNAMIC BINDING
+        Scanner sc = new Scanner (System.in);
+        
+        System.out.println("Choose To Enter Details For Permanent Worker or Part Time Worker ");
+        for (int x = 0; x < 3; x++)
+        {
+            System.out.println("Enter ID : ");
+            int id=sc.nextInt();
+            System.out.println("Enter Name : ");
+            String name =sc.nextLine();
+            System.out.println("Enter Department :");
+            String dept =sc.nextLine();
+       
+            System.out.println("P = Permanent Worker || PT = Part Time Worker");
+            char choice = sc.next().charAt(0);
+            
+            if (choice == 'P')
+            {
+                System.out.println("Enter Basic Salary : RM ");
+                double basicSal = sc.nextDouble();
+                System.out.println("Enter Allowance : RM ");
+                double allow =sc.nextDouble();
+                System.out.println("Enter OT : RM ");
+                double ot = sc.nextDouble();
+                w[x] = new FullTimeworker(x,name,dept,basicSal,allow,ot);
+            }
+            else
+            {
+                System.out.println("Enter Hour Work: ");
+                int hourWork = Integer.parseInt (sc.nextLine());
+        
+                System.out.println("Enter Rate: ");
+                double rate = Double.parseDouble(sc.nextLine());
+                w[x] = new PartTimeworker( id, name,dept, hourWork ,rate);
+            }
+        }
+        
+        for(int x = 0; x < 3; x++)
+        {
+            w[x].calcSal();
+            System.out.println(w[x].toString());
+            //TAMBAH DISPLAY
+        } 
+        
+        //Part Time Worker
+        System.out.println("Enter Details For Part Time Worker : "); //DAILY WORKER
+       
+        for(int x=0;x<3;x++)
+        {
+            System.out.println("Enter ID : ");
+            int id=Integer.parseInt(sc.nextLine());
+            System.out.println("Enter Name : ");
+            String name =sc.nextLine();
+        
+            System.out.println("Enter Department :");
+            String dept =sc.nextLine();
+      
+    
+            System.out.println("Enter Hour Work: ");
+            int hourWork = Integer.parseInt (sc.nextLine());
+        
+            System.out.println("Enter Rate: ");
+            double rate = Double.parseDouble(sc.nextLine());
+
+            w[x] = new PartTimeworker( id, name,dept, hourWork ,rate);
+        }
+        
+        for(int x=0;x<3;x++)
+        {
+            w[x].calcSal();
+            System.out.println(w[x].toString());
+            //TAMBAH DISPLAY
+        }
+
+    }  
+}
