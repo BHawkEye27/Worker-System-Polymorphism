@@ -1,0 +1,60 @@
+public class worker
+{
+    private int id;
+    private String name;
+    private String dept;
+    protected double salary;
+    
+    //NORMAL CONSTRUCTOR
+    public worker (int i, String n, String d)
+    {
+        id =i;
+        name = n;
+        dept = d;
+    }
+    
+    //GETTER METHOD
+    public int getId()
+    {
+        return id;
+    }
+    
+    public String getName()
+    {
+         return name;
+     }
+     
+    public String getDept()
+    {
+        return dept;
+    }
+    
+    private double getSalary()
+    {
+        return salary;
+    }
+    
+    //SETTER METHOD
+    public void setSalary(double s)
+    {
+        salary = s;
+    }
+    
+    public void setWorker(int i, String n, String d, double s )
+    {
+        id =i;
+        name = n;
+        dept = d;
+        salary = s;
+    }
+    
+    public void calcSal()
+    {
+    }
+
+    //PRINTER METHOD
+    public String toString()
+    {
+        return ("\nID : "+id +"\nName : " + name + "\nDepartment : " +dept + "\nSalary : " + salary);
+    }
+}
